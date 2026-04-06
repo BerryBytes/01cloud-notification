@@ -1,8 +1,8 @@
 # 01cloud Notification Service
 
 [![Build](https://github.com/BerryBytes/01cloud-notification/actions/workflows/lint.yaml/badge.svg)](https://github.com/BerryBytes/01cloud-notification/actions/workflows/lint.yaml)
-[![License](https://img.shields.io/github/license/BerryBytes/01cloud-notification)](LICENSE)
-[![Version](https://img.shields.io/github/v/release/BerryBytes/01cloud-notification?sort=semver)](https://github.com/BerryBytes/01cloud-notification/releases)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 
 `01cloud-notification` is a Go-based gRPC service for publishing, storing, querying, and managing notification and activity-log events across distributed systems.
 

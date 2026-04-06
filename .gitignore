@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.sample
+
+# Go build/test artifacts
+bin/
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+coverage.out
+cover.out
+
+# Logs
+*.log
+
+# IDE/editor
+.idea/
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+.codex

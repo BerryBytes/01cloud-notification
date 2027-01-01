@@ -1,4 +1,4 @@
-FROM golangci/golangci-lint:v1.60.3-alpine AS base
+FROM golangci/golangci-lint:v2.16.0-alpine AS base
 
 WORKDIR /app
 COPY go.* ./

@@ -8,7 +8,7 @@ require (
 	cloud.google.com/go/firestore v1.30.0
 	cloud.google.com/go/pubsub v1.52.0
 	github.com/golang/protobuf v1.5.4
-	github.com/gorilla/websocket v1.4.2
+	github.com/gorilla/websocket v1.5.3
 	github.com/jinzhu/gorm v1.9.12
 	github.com/joho/godotenv v1.3.0
 	github.com/matcornic/hermes/v2 v2.1.0

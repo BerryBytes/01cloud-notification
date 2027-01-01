@@ -75,18 +75,19 @@ func GetEffectiveUsers(input *helper.Message) ([]int64, string) {
 	var rows *sql.Rows
 	var username string
 	db.Raw("select firstname from users where id=?", input.TriggeredBy).Scan(&username)
-	if input.Scope == "project" {
+	switch input.Scope {
+	case "project":
 		rows, err = db.Debug().Table("users").Select("distinct id").Where("id in"+
 			" (select user_id from authorizations where deleted_at is NULL and project_id = ?) or id in (select user_id"+
 			" from projects where deleted_at is NULL and id = ?)", input.ProjectID, input.ProjectID).Rows()
 
-	} else if input.Scope == "application" {
+	case "application":
 		rows, err = db.Debug().Table("users").Select("distinct id").Where("id in"+
 			" (select user_id from authorizations where deleted_at is NULL and (application_id = ? or (application_id = 0 and project_id ="+
 			" (select applications.project_id from applications where applications.deleted_at is NULL and applications.id = ?))))"+
 			" or id in (select user_id from projects inner join applications on applications.project_id"+
 			" = projects.id where projects.deleted_at is NULL and applications.deleted_at is NULL and applications.id = ?)", input.ApplicationID, input.ApplicationID, input.ApplicationID).Rows()
-	} else if input.Scope == "environment" {
+	case "environment":
 		rows, err = db.Debug().Table("users").Select("distinct id").Where("id in (select user_id "+
 			"from authorizations where authorizations.deleted_at is NULL and (environment_id = ? or project_id = (select applications.project_id "+
 			"from applications where applications.deleted_at is NULL and applications.id = (select environments.application_id from environments "+
@@ -94,7 +95,7 @@ func GetEffectiveUsers(input *helper.Message) ([]int64, string) {
 			" on a.project_id = projects.id inner join environments as e on e.application_id = a.id "+
 			"where e.id = ? and projects.deleted_at is NULL and a.deleted_at is NULL and e.deleted_at is NULL)",
 			input.EnvironmentID, input.EnvironmentID, input.EnvironmentID).Rows()
-	} else if input.Scope == "organization" {
+	case "organization":
 		rows, err = db.Debug().Table("users").Select("distinct_id").Where("id in"+
 			"(select user_id from organization_members where deleted_at is NULL and organization_id=? and user_role=1) or id in"+
 			"(select user_id from organizations where deleted_at is NULL and id=?)", input.OrganizationID, input.OrganizationID).Rows()

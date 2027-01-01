@@ -94,7 +94,7 @@ func GetMessages(cName string, req *pb.QueryRequest) ([]map[string]interface{}, 
 	if err != nil {
 		return nil, err
 	}
-	defer cur.Close(context.TODO())
+	defer func() { _ = cur.Close(context.TODO()) }()
 	for cur.Next(context.TODO()) {
 		var elem map[string]interface{}
 		err := cur.Decode(&elem)
@@ -156,7 +156,7 @@ func MarkAsRead(cName string, user int64) ([]map[string]interface{}, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer cur.Close(context.TODO())
+	defer func() { _ = cur.Close(context.TODO()) }()
 	for cur.Next(context.TODO()) {
 		var elem map[string]interface{}
 		err := cur.Decode(&elem)
@@ -216,7 +216,7 @@ func GetFilteredData(cName string, opt helper.GetOptions) ([]map[string]interfac
 	if err != nil {
 		return nil, err
 	}
-	defer cur.Close(context.TODO())
+	defer func() { _ = cur.Close(context.TODO()) }()
 	for cur.Next(context.TODO()) {
 		var elem map[string]interface{}
 		err := cur.Decode(&elem)

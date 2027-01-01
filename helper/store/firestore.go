@@ -97,7 +97,7 @@ func (c *Client) GetActivityLog(namespace, objectName string, offset uint64, lim
 func (c *Client) GetAllByFilteredParam(cName string, options helper.GetOptions) ([]map[string]interface{}, error) {
 	ctx := context.Background()
 	fsClient := c.Client
-	var query firestore.Query = fsClient.Collection(cName).Query
+	var query = fsClient.Collection(cName).Query
 	for _, singleQuery := range options.Query {
 		if len(singleQuery.QueryKey) > 0 && len(singleQuery.QueryValue) > 0 {
 			query = query.Where(singleQuery.QueryKey, "==", singleQuery.QueryValue)
